@@ -1,0 +1,36 @@
+--- src/context/AuthProvider.tsx
++++ src/context/AuthProvider.tsx
+@@ -35,26 +35,32 @@
+   useEffect(() => {
+     let mounted = true
++    console.log('AuthProvider useEffect mount')
+ 
+     const initAuth = async () => {
++      console.log('initAuth start')
+       try {
+         const { data: { session: s } } = await supabase.auth.getSession()
++        console.log('initAuth session:', s?.user?.id)
+         if (!mounted) return
+         
+         setSession(s)
+         setUser(s?.user ?? null)
+         
+         if (s?.user) {
+           const profile = await fetchProfile(s.user.id)
++          console.log('initAuth profile:', profile?.id)
+           if (mounted) setUserProfile(profile)
+         }
+       } catch (err) {
+         console.error('Auth initialization error:', err)
+       } finally {
++        console.log('initAuth finally, mounted:', mounted)
+         if (mounted) setLoading(false)
+       }
+     }
+ 
+     initAuth()
+ 
+     const { data: { subscription } } = supabase.auth.onAuthStateChange(
+       async (event, s) => {
++        console.log('onAuthStateChange', event, s?.user?.id)
+         if (!mounted) return

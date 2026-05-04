@@ -1,0 +1,59 @@
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/components/admin/pos/ItemPanel.tsx
+  13:25  error  'ItemType' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/components/ui/badge.tsx
+  36:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/components/ui/button.tsx
+  57:18  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/hooks/useCart.ts
+   2:25  error  'ItemType' is defined but never used          @typescript-eslint/no-unused-vars
+  31:7   error  Unexpected lexical declaration in case block  no-case-declarations
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/pages/admin/AdminBookingDetail.tsx
+  38:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/pages/admin/AdminBookingDetail.tsx:38:7
+  36 |   useEffect(() => {
+  37 |     if (booking) {
+> 38 |       setSelectedMechanic(booking.mechanic_id || '')
+     |       ^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  39 |       setMechNotes(booking.mechanic_notes || '')
+  40 |     }
+  41 |   }, [booking])  react-hooks/set-state-in-effect
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/pages/admin/AdminNewBooking.tsx
+  70:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/pages/admin/pos/InvoiceDetail.tsx
+  7:10  error  'toast' is defined but never used          @typescript-eslint/no-unused-vars
+  8:39  error  'MessageSquare' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/pages/mechanic/MechanicJobDetail.tsx
+  32:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/aptamac/Documents/Dewa/Learn/makmoer-djaja/src/pages/mechanic/MechanicJobDetail.tsx:32:7
+  30 |   useEffect(() => {
+  31 |     if (booking) {
+> 32 |       setMechNotes(booking.mechanic_notes || '')
+     |       ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  33 |     }
+  34 |   }, [booking])
+  35 |  react-hooks/set-state-in-effect
+
+✖ 10 problems (10 errors, 0 warnings)
+
